@@ -1,0 +1,24 @@
+{
+  "pallets":   {"cell": [1, 0],   "description": "Pallets of boxed goods",   "aliases": ["pallet", "pallets"]},
+  "batteries": {"cell": [2, 3],   "description": "Industrial batteries",     "aliases": ["battery", "batteries"]},
+  "boxes":     {"cell": [4, 6],   "description": "Small cardboard boxes",    "aliases": ["box", "boxes"]},
+  "tools":     {"cell": [5, 3],   "description": "Power tools",              "aliases": ["tool", "tools"]},
+  "tyres":     {"cell": [13, 3],  "description": "Vehicle tyres",            "aliases": ["tyre", "tyres", "tire", "tires"]},
+  "paint":     {"cell": [1, 8],   "description": "Paint tins",               "aliases": ["paint", "paints"]},
+  "crates":    {"cell": [5, 8],   "description": "Wooden crates",            "aliases": ["crate", "crates"]},
+  "bolts":     {"cell": [10, 11], "description": "Bulk bolts and fixings",   "aliases": ["bolt", "bolts", "fixings"]},
+  "cables":    {"cell": [4, 14],  "description": "Cable drums",              "aliases": ["cable", "cables"]},
+  "drums":     {"cell": [13, 14], "description": "Oil drums",                "aliases": ["drum", "drums"]},
+
+  "helmets":   {"cell": [9, 0],   "description": "Safety helmets",           "aliases": ["helmet", "helmets"]},
+  "gloves":    {"cell": [12, 6],  "description": "Work gloves",              "aliases": ["glove", "gloves"]},
+  "filters":   {"cell": [10, 3],  "description": "Air and oil filters",      "aliases": ["filter", "filters"]},
+  "pumps":     {"cell": [9, 8],   "description": "Hydraulic pumps",          "aliases": ["pump", "pumps"]},
+  "valves":    {"cell": [2, 11],  "description": "Pressure valves",          "aliases": ["valve", "valves"]},
+
+  "lamps":     {"cell": [13, 0],  "description": "LED work lamps",           "aliases": ["lamp", "lamps"]},
+  "fans":      {"cell": [4, 0],   "description": "Industrial fans",          "aliases": ["fan", "fans"]},
+  "sensors":   {"cell": [7, 3],   "description": "Proximity sensors",        "aliases": ["sensor", "sensors"]},
+  "motors":    {"cell": [7, 14],  "description": "Electric motors",          "aliases": ["motor", "motors"]},
+  "hoses":     {"cell": [12, 8],  "description": "Hydraulic hoses",          "aliases": ["hose", "hoses"]}
+}

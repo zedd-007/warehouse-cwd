@@ -1,0 +1,19 @@
+{
+  "robots": [
+    {"id": "W1", "delegator": "delegator_A", "home": [14, 0]},
+    {"id": "W2", "delegator": "delegator_A", "home": [14, 5]},
+    {"id": "W3", "delegator": "delegator_B", "home": [14, 9]},
+    {"id": "W4", "delegator": "delegator_B", "home": [14, 14]}
+  ],
+  "delegators": [
+    {"name": "delegator_A", "dropoff": [14, 3]},
+    {"name": "delegator_B", "dropoff": [14, 11]}
+  ],
+  "humans": [
+    {"id": "S1", "role": "supervisor, horizontal patrol (x-axis)", "waypoints": [[6, 0], [6, 14]], "ticks_per_cell": 2},
+    {"id": "S2", "role": "supervisor, vertical patrol (y-axis)",   "waypoints": [[0, 8], [12, 8]], "ticks_per_cell": 2}
+  ],
+  "pick_time": 2,
+  "drop_time": 2,
+  "horizon": 1500
+}

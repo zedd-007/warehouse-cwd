@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Warehouse picker coordinator</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:auto;padding:16px;background:#e9ecea;color:#17231f}
+textarea,select,button{font:inherit;width:100%;box-sizing:border-box;margin:4px 0;padding:8px}
+button{background:#17231f;color:#fff;border:0;border-bottom:4px solid #f2b705;cursor:pointer}
+canvas{width:100%;background:#fff;margin-top:8px}
+</style>
+<h1>Warehouse picker coordinator</h1>
+<p>Type an order. Four robots plan routes with space-time A* and keep clear of two supervisors (red).</p>
+<textarea id="q" rows="3">Urgent: 2 pallets and 1 set of tyres. Also some paint, cables and 3 crates, and a unicorn.</textarea>
+<select id="s"><option value="0">Starting stock</option><option value="1">After first delivery</option><option value="2">After second delivery</option></select>
+<button id="b">Plan mission</button>
+<p id="o" aria-live="polite"></p>
+<canvas id="c" width="600" height="600"></canvas>
+<script>
+const x=c.getContext('2d'),S=40;let timer;
+function box([r,col],colour,label,pad){x.fillStyle=colour;x.fillRect(col*S+pad,r*S+pad,S-2*pad,S-2*pad);
+ x.fillStyle='#fff';x.font='11px sans-serif';x.fillText(label,col*S+pad+2,r*S+S/2+4)}
+function draw(d,t){x.clearRect(0,0,600,600);
+ d.map.forEach((row,r)=>[...row].forEach((ch,col)=>{if(ch!='.')box([r,col],ch=='#'?'#9aa5a0':'#f2b705','',1)}));
+ for(const [n,p] of Object.entries(d.items))box(p,'#5c6b65',n.slice(0,5),4);
+ for(const [set,colour] of [[d.humans,'#c0392b'],[d.robots,'#1f5fbf']])
+  for(const [n,p] of Object.entries(set))box(p[Math.min(t,p.length-1)],colour,n,8)}
+b.onclick=async()=>{b.disabled=true;clearInterval(timer);o.textContent='Planning…';
+ try{const res=await fetch('/api/mission',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({request:q.value,stage:+s.value})});
+  if(!res.ok)throw 0;const d=await res.json(),m=d.metrics;
+  o.textContent=`Parsed by ${d.parser}. ${m.completed}/${m.tasks_total} tasks in ${m.makespan_ticks} ticks. Rejected: ${d.rejected.join(', ')||'none'}. ${d.summary}`;
+  let t=0;timer=setInterval(()=>{draw(d,t);if(t++>=m.makespan_ticks)clearInterval(timer)},120)}
+ catch(e){o.textContent='Could not plan this mission. Enter an order of up to 400 characters and try again.'}
+ b.disabled=false}
+</script>
